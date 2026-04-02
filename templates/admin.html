@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso Administrativo - Senac</title>
+    <!-- No head do admin.html -->
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+
+<main class="login-container">
+    <section class="login-card">
+        <div class="header">
+            <i class="fas fa-user-shield"></i>
+            <h1>Acesso Administrativo</h1>
+            <p class="subtitle">Digite suas credenciais para acessar o painel.</p>
+        </div>
+        
+        <!-- Mensagens Flash -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-message flash-{{ category }}">
+                            <i class="fas fa-{% if category == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <form id="loginForm" method="POST" action="{{ url_for('auth.admin_login_page') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <!-- Adicionado autocomplete="email" para ajudar o navegador -->
+                <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <!-- CORREÇÃO AQUI: Adicionado autocomplete="current-password" -->
+                <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+            </div>
+            
+            <button type="submit" class="btn-login">
+                <i class="fas fa-sign-in-alt"></i> Entrar
+            </button>
+        </form>
+
+        <!--<div class="login-info">
+            <p><strong>Credenciais de teste:</strong></p>
+            <p>Email: <code>admin@senac.com</code></p>
+            <p>Senha: <code>123456</code></p>
+        </div>-->
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="footer-text">
+        © 2025 Senac Distrito Federal - Projeto Educacional
+    </div>
+    <div class="footer-text">
+        Desenvolvido pelos alunos do Curso de Tecnologia para fins de aprendizagem
+    </div>
+</footer>
+
+    <script {% if csp_nonce %}nonce="{{ csp_nonce }}" {% endif %}src="{{ url_for('static', filename='js/admin-login.js') }}"></script>
+</body>
+</html>

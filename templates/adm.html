@@ -1,0 +1,376 @@
+<!-- cspell:disable -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Agenda Senac</title>
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/adm.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/adm-extra.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendor/flatpickr/flatpickr.min.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Moderno -->
+    <header class="admin-header">
+        <div class="header-content">
+            <div class="admin-logo">
+                <i class="fas fa-calendar-alt"></i>
+                <h1>Painel Administrativo</h1>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="{{ url_for('public.index') }}"><i class="fas fa-home"></i> Início</a>
+                <a href="{{ url_for('public.agendar') }}#appointments">
+                    <i class="fas fa-calendar-check"></i> Agendamentos
+                </a>
+            </nav>
+            <div class="admin-profile">
+                <div class="profile-info">
+                    <span class="admin-name">{{ admin_nome }}</span>
+                    <a href="{{ url_for('auth.logout') }}" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </a>
+                </div>
+                <div class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Abas Principais -->
+    <div class="admin-tabs">
+        <div class="tabs-header">
+            <button class="tab-button active" data-tab="services">
+                <i class="fas fa-concierge-bell"></i> Serviços
+            </button>
+            <button class="tab-button" data-tab="appointments">
+                <i class="fas fa-calendar-check"></i> Agendamentos
+            </button>
+            <button class="tab-button" data-tab="statistics">
+                <i class="fas fa-chart-pie"></i> Estatísticas
+            </button>
+        </div>
+
+        <!-- Aba Serviços -->
+        <div id="services" class="tab-content active">
+            <!-- Formulário de Cadastro de Serviço -->
+            <div class="form-section">
+                <h3><i class="fas fa-plus-circle"></i> Cadastrar Novo Serviço</h3>
+                <p>Adicione novos serviços ao sistema de agendamento</p>
+
+                <form id="service-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="service-name">Nome do Serviço</label>
+                            <input type="text" id="service-name" name="nome_servico" placeholder="Ex: Corte Masculino" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Descrição do Serviço</label>
+                            <textarea id="description" name="descricao_servico" placeholder="Descreva detalhes sobre o serviço..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="service-submit-btn">
+                        <i class="fas fa-save"></i> Cadastrar Serviço
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="service-cancel-btn">
+                        <i class="fas fa-times"></i> Cancelar Edição
+                    </button>
+                </form>
+            </div>
+
+            <!-- Formulário de Cadastro/Edição de Turmas -->
+            <div class="form-section" id="turma-form-section">
+                <h3><i class="fas fa-users"></i> Cadastrar Turmas para <span id="servico-selecionado-nome"></span></h3>
+                <p>Configure as turmas disponíveis para este serviço</p>
+
+                <form id="turma-form">
+                    <input type="hidden" id="turma-id" name="turma_id">
+                    <input type="hidden" id="servico-selecionado-id">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="turma-nome">Nome da Turma</label>
+                            <input type="text" id="turma-nome" placeholder="Ex: Turma Manhã - Corte" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="turma-turno">Turno</label>
+                            <select id="turma-turno" required>
+                                <option value="">Selecione o turno</option>
+                                <option value="MANHA">Manhã (08:00)</option>
+                                <option value="TARDE">Tarde (14:00)</option>
+                                <option value="NOITE">Noite (19:00)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="turma-data-inicio">Data de Início</label>
+                            <div class="flatpickr turma-fp-wrap" id="wrap-turma-data-inicio">
+                                <input type="text" id="turma-data-inicio" class="input-data-br" data-input autocomplete="off" placeholder="dd/mm/aaaa" required>
+                                <button type="button" class="btn-pick-date-turma" data-toggle tabindex="-1" title="Calendário" aria-label="Abrir calendário — início">
+                                    <i class="far fa-calendar-alt" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <small class="input-hint">Calendário em português; data no campo sempre dia/mês/ano.</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="turma-data-fim">Data de Término</label>
+                            <div class="flatpickr turma-fp-wrap" id="wrap-turma-data-fim">
+                                <input type="text" id="turma-data-fim" class="input-data-br" data-input autocomplete="off" placeholder="dd/mm/aaaa" required>
+                                <button type="button" class="btn-pick-date-turma" data-toggle tabindex="-1" title="Calendário" aria-label="Abrir calendário — término">
+                                    <i class="far fa-calendar-alt" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <small class="input-hint">Igual à data de início (sem formato americano no seletor).</small>
+                        </div>
+                    </div>
+
+                    <!-- Campo: VAGAS POR DIA -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="turma-vagas">Vagas por Dia</label>
+                            <input type="number" id="turma-vagas" min="1" max="50" value="1" required>
+                            <small class="input-hint">Número máximo de atendimentos por dia nesta turma</small>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="turma-submit-btn">
+                        <i class="fas fa-save"></i> Cadastrar Turma
+                    </button>
+                    <button type="button" class="btn btn-outline" id="voltar-servicos">
+                        <i class="fas fa-arrow-left"></i> Voltar para Serviços
+                    </button>
+                </form>
+            </div>
+
+            <!-- Lista de Serviços e Turmas -->
+            <div class="services-list">
+                <h3><i class="fas fa-list"></i> Serviços Cadastrados</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Descrição</th>
+                            <th>Turmas</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="services-table-body">
+                        {% for servico in todos_servicos %}
+                        <tr data-servico-id="{{ servico.id }}">
+                            <td>{{ servico.nome }}</td>
+                            <td>{{ servico.descricao or 'Sem descrição' }}</td>
+                            <td>
+                                <button class="btn btn-info btn-sm btn-ver-turmas" data-id="{{ servico.id }}" data-nome="{{ servico.nome }}">
+                                    <i class="fas fa-eye"></i> Ver Turmas
+                                </button>
+                            </td>
+                            <td>
+                                <span class="status {% if servico.ativo %}status-active{% else %}status-inactive{% endif %}" id="status-{{ servico.id }}">
+                                    {% if servico.ativo %}Ativo{% else %}Inativo{% endif %}
+                                </span>
+                            </td>
+                            <td>
+                                <div class="admin-actions">
+                                    <button class="btn btn-outline btn-editar" data-id="{{ servico.id }}">
+                                        <i class="fas fa-edit"></i> Editar
+                                    </button>
+                                    <button class="btn {% if servico.ativo %}btn-warning{% else %}btn-success{% endif %} btn-toggle" data-id="{{ servico.id }}">
+                                        <i class="fas fa-{% if servico.ativo %}pause{% else %}play{% endif %}"></i>
+                                        {% if servico.ativo %}Desativar{% else %}Ativar{% endif %}
+                                    </button>
+                                    <button class="btn btn-danger btn-excluir-servico" data-id="{{ servico.id }}" data-nome="{{ servico.nome }}">
+                                        <i class="fas fa-trash"></i> Excluir
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Modal para Visualizar Turmas -->
+            <div id="turmas-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3><i class="fas fa-users"></i> Turmas de <span id="modal-servico-nome"></span></h3>
+                        <button class="modal-close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="turmas-list" id="turmas-list">
+                            <!-- Turmas serão carregadas aqui via JavaScript -->
+                        </div>
+                        <div class="modal-actions">
+                            <button class="btn btn-primary" id="btn-nova-turma">
+                                <i class="fas fa-plus"></i> Nova Turma
+                            </button>
+                            <button class="btn btn-outline modal-close-btn">
+                                <i class="fas fa-times"></i> Fechar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aba Agendamentos -->
+        <div id="appointments" class="tab-content">
+            <div class="filter-section">
+                <form action="{{ url_for('admin.adm') }}#appointments" method="GET" id="filter-form">
+                    <div class="form-group">
+                        <label for="appointment-date">Data</label>
+                        <input type="text" class="input-data-br" id="appointment-date" name="data_filtro" value="{{ request.args.get('data_filtro', '') }}" placeholder="dd/mm/aaaa ou use o calendário" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="appointment-status">Status</label>
+                        <select id="appointment-status" name="status_filtro">
+                            <option value="all" {% if request.args.get('status_filtro') == 'all' or not request.args.get('status_filtro') %}selected{% endif %}>Todos os Status</option>
+                            <option value="AGENDADO" {% if request.args.get('status_filtro') == 'AGENDADO' %}selected{% endif %}>Agendado</option>
+                            <option value="CONCLUIDO" {% if request.args.get('status_filtro') == 'CONCLUIDO' %}selected{% endif %}>Concluído</option>
+                            <option value="CANCELADO" {% if request.args.get('status_filtro') == 'CANCELADO' %}selected{% endif %}>Cancelado</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-filter"></i> Filtrar
+                    </button>
+                    {% if request.args.get('data_filtro') or request.args.get('status_filtro') %}
+                    <a href="{{ url_for('admin.adm') }}#appointments" class="btn btn-outline">
+                        <i class="fas fa-times"></i> Limpar Filtros
+                    </a>
+                    {% endif %}
+                </form>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Serviço</th>
+                        <th>Data/Hora</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for agendamento in todos_agendamentos %}
+                    <tr>
+                        <td>#{{ agendamento.id }}</td>
+                        <td>
+                            <strong>{{ agendamento.cliente }}</strong><br>
+                            <small>{{ agendamento.telefone }}</small>
+                        </td>
+                        <td>{{ agendamento.servico }}</td>
+                        <td>
+                            {{ agendamento.data_formatada }}<br>
+                            <small>{{ agendamento.hora }}</small>
+                        </td>
+                        <td>
+                            <span class="status status-{{ agendamento.status.lower() }}">
+                                {{ agendamento.status }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if agendamento.status == 'AGENDADO' %}
+                            <form class="form-inline" action="{{ url_for('admin.adm') }}#appointments" method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                <input type="hidden" name="agendamento_id" value="{{ agendamento.id }}">
+                                <input type="hidden" name="acao" value="confirmar">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-check"></i> Confirmar
+                                </button>
+                            </form>
+                            <form class="form-inline" action="{{ url_for('admin.adm') }}#appointments" method="POST">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                <input type="hidden" name="agendamento_id" value="{{ agendamento.id }}">
+                                <input type="hidden" name="acao" value="cancelar">
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-times"></i> Cancelar
+                                </button>
+                            </form>
+                            {% else %}
+                            <span class="status status-{{ agendamento.status.lower() }}">
+                                {{ agendamento.status }}
+                            </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Aba Estatísticas -->
+        <div id="statistics" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Agendamentos Hoje</h4>
+                    <p class="stat-number">{{ agendamentos_hoje }}</p>
+                    <p class="detail">Confirmados</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Taxa de Comparecimento</h4>
+                    <p class="stat-number">{{ taxa_comparecimento }}%</p>
+                    <p class="detail">Últimos 30 dias</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Horário Pico</h4>
+                    <p class="stat-number">{{ horario_pico }}</p>
+                    <p class="detail">Turno mais popular</p>
+                </div>
+            </div>
+
+            <div class="service-ranking">
+                <h4><i class="fas fa-trophy"></i> Serviços Mais Procurados</h4>
+                {% for servico in servicos_populares %}
+                <div class="service-item">
+                    <span class="service-name">{{ servico.nome }}</span>
+                    <span class="service-count">{{ servico.total }} agendamentos</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="stats-grid stats-grid--spaced">
+                <div class="stat-card">
+                    <h4>Feedback Médio</h4>
+                    <p class="stat-number">{{ avaliacao_media }}/5</p>
+                    <p class="detail">Avaliações</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Clientes Novos</h4>
+                    <p class="stat-number">{{ novos_clientes }}</p>
+                    <p class="detail">Este mês</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sistema de Notificações -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="notifications-container">
+                {% for category, message in messages %}
+                    <div class="notification notification-{{ category }}">
+                        <i class="fas fa-{% if category == 'success' %}check-circle{% elif category == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <script {% if csp_nonce %}nonce="{{ csp_nonce }}" {% endif %}src="{{ url_for('static', filename='vendor/flatpickr/flatpickr.min.js') }}"></script>
+    <script {% if csp_nonce %}nonce="{{ csp_nonce }}" {% endif %}src="{{ url_for('static', filename='js/csrf.js') }}"></script>
+    <script {% if csp_nonce %}nonce="{{ csp_nonce }}" {% endif %}src="{{ url_for('static', filename='js/adm.js') }}?v=20260402"></script>
+</body>
+</html>

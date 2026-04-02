@@ -1,0 +1,686 @@
+/*
+=====================================================
+Estilos Globais e Variáveis
+=====================================================
+*/
+:root {
+    /* Cores Principais */
+    --primary-blue: #007BFF;
+    --dark-blue: #0056b3;
+    --senac-red: #D52B1E;
+    --color-danger: #dc3545;
+    --color-danger-dark: #c82333;
+
+    --primary-color: #f7941e; /* Laranja/Amarelo Senac */
+    --secondary-color: #003e7c; /* Azul Escuro */
+    --text-color: #333;
+    --light-text-color: #777;
+    --white-color: #fff;
+    
+    /* Cores de Texto */
+    --primary-text: #333333;
+    --secondary-text: #666666;
+    --text-light: #f8f9fa;
+    
+    /* Cores de Fundo */
+    --background-color: #F5F5F5;
+    --card-background: #FFFFFF;
+    
+    /* Cores de Borda */
+    --border-color: #CCCCCC;
+    --focus-color: #007BFF;
+    --hover-bg: #EAEAEA;
+    
+    /* Cores Especiais */
+    --notice-bg: #FFEBEB;
+    --success-bg: #d4edda;
+    --success-color: #155724;
+    --warning-bg: #fff3cd;
+    --warning-color: #856404;
+    --info-bg: #d1ecf1;
+    --info-color: #0c5460;
+    --error-bg: #f8d7da;
+    --error-color: #721c24;
+    
+    /* Variáveis do Navbar */
+    --color-senac-azul: #0585db;
+    --color-senac-laranja: #F37021;
+    --shadow-subtle: 0 1px 3px rgba(36, 7, 7, 0.06), 0 1px 2px rgba(0, 0, 0, 0.12);
+    
+    /* Espaçamento */
+    --spacing-unit: 8px;
+    --border-radius: 8px;
+    --box-shadow-light: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --box-shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    --font-family: 'Poppins', sans-serif; /* Fonte aproximada */
+}
+
+/* Reset e Tipografia */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--primary-text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh; /* Ocupa toda a altura da tela */
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+}
+
+/*
+=====================================================
+Navbar
+=====================================================
+*/
+/* ------------------ Navbar (Cabeçalho) ------------------ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: var(--white-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border-bottom: 3px solid var(--primary-color); /* Linha laranja sutil */
+    font-family: var(--font-family);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.logo i {
+    color: var(--primary-color);
+    margin-right: 8px;
+    font-size: 1.5em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px; /* Mais compacto para telas maiores (reduzido de 10px para 8px) */
+}
+
+.nav-link {
+    color: var(--secondary-color);
+    font-weight: 600;
+    padding: 5px 8px; 
+    transition: color 0.3s;
+    font-size: 0.95em;
+    
+    /* Importante para alinhamento: */
+    display: flex; 
+    align-items: center; 
+    /* NEW: Garante que o ícone e o texto se movam juntos */
+    white-space: nowrap; 
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link i {
+    /* Define o tamanho exato do ícone (o mesmo que o font-size do texto, para alinhamento) */
+    font-size: 0.95em; 
+    /* Garante que o ícone não estique o texto ao redor */
+    min-width: 1.1em;    
+    text-align: center;
+    margin-right: 5px; 
+}
+
+/* Ícone de Ajuda (o último) */
+.nav-links a:last-child {
+    font-size: 1.2em;
+}
+
+/* Botão Hambúrguer (escondido no Desktop) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    color: var(--secondary-color);
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+    transform: scale(1.1);
+}
+
+.menu-toggle i {
+    transition: transform 0.3s ease;
+}
+
+/*
+=====================================================
+Layout Principal
+=====================================================
+*/
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/*
+=====================================================
+Componente: Card de Busca
+=====================================================
+*/
+.card {
+    background-color: var(--card-background);
+    padding: calc(4 * var(--spacing-unit));
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-medium);
+    margin-bottom: calc(4 * var(--spacing-unit));
+    border: 1px solid var(--border-color);
+}
+
+.search-card h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-text);
+}
+
+.search-card p {
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    margin-bottom: calc(3 * var(--spacing-unit));
+}
+
+.search-form {
+    display: flex;
+    gap: var(--spacing-unit);
+    align-items: flex-end;
+}
+
+.search-input-group {
+    flex-grow: 1;
+}
+
+.search-input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--primary-text);
+    font-size: 0.9rem;
+}
+
+.search-input-group input {
+    width: 100%;
+    padding: calc(2 * var(--spacing-unit));
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-input-group input:focus {
+    outline: none;
+    border-color: var(--focus-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/*
+=====================================================
+Mensagens Flash
+=====================================================
+*/
+.flash-messages {
+    margin: 20px 0;
+}
+
+.flash-message {
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    font-weight: 500;
+    border: 1px solid;
+}
+
+.flash-message.success {
+    background-color: var(--success-bg);
+    color: var(--success-color);
+    border-color: #c3e6cb;
+}
+
+.flash-message.error {
+    background-color: var(--error-bg);
+    color: var(--error-color);
+    border-color: #f5c6cb;
+}
+
+.flash-message.warning {
+    background-color: var(--warning-bg);
+    color: var(--warning-color);
+    border-color: #ffeaa7;
+}
+
+.flash-message.info {
+    background-color: var(--info-bg);
+    color: var(--info-color);
+    border-color: #bee5eb;
+}
+
+/*
+=====================================================
+Componente: Lista de Agendamentos
+=====================================================
+*/
+.appointments-list {
+    margin-top: calc(5 * var(--spacing-unit));
+}
+
+.appointments-list h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: calc(4 * var(--spacing-unit));
+    color: var(--primary-text);
+}
+
+.appointment-item {
+    background-color: var(--card-background);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: calc(3 * var(--spacing-unit)) calc(4 * var(--spacing-unit));
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-light);
+    margin-bottom: calc(2 * var(--spacing-unit));
+    border-left: 5px solid var(--primary-blue);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.appointment-item:hover {
+    box-shadow: var(--box-shadow-medium);
+    transform: translateY(-2px);
+}
+
+.appointment-info {
+    flex-grow: 1;
+}
+
+.appointment-info p {
+    margin: 0;
+}
+
+.appointment-info .type {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--primary-text);
+    margin-bottom: var(--spacing-unit);
+}
+
+.appointment-info .datetime {
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    margin-bottom: 8px;
+}
+
+.appointment-info .datetime i {
+    margin-right: 5px;
+    color: var(--primary-blue);
+}
+
+.appointment-info .observations {
+    background: var(--hover-bg);
+    padding: 10px;
+    border-radius: 4px;
+    margin: 10px 0;
+    color: var(--secondary-text);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.appointment-info .observations i {
+    margin-right: 5px;
+    color: var(--secondary-text);
+}
+
+.status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 500;
+    margin-top: 10px;
+}
+
+.status.agendado {
+    background-color: var(--success-bg);
+    color: var(--success-color);
+}
+
+.status.cancelado {
+    background-color: var(--error-bg);
+    color: var(--error-color);
+}
+
+.status.concluido {
+    background-color: var(--info-bg);
+    color: var(--info-color);
+}
+
+.no-appointments {
+    text-align: center;
+    padding: 40px;
+    color: var(--secondary-text);
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-light);
+}
+
+/*
+=====================================================
+Componente: Botões
+=====================================================
+*/
+.btn {
+    padding: calc(2 * var(--spacing-unit)) calc(3 * var(--spacing-unit));
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--text-light);
+    height: fit-content;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-blue);
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.4);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: var(--text-light);
+    font-size: 0.875rem;
+    padding: 10px 20px;
+    height: fit-content;
+}
+
+.btn-danger:hover {
+    background-color: var(--color-danger-dark);
+    box-shadow: 0 2px 4px rgba(220, 53, 69, 0.4);
+}
+
+.btn-secondary {
+    background-color: var(--card-background);
+    color: var(--primary-text);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--hover-bg);
+}
+
+/*
+=====================================================
+Informações e Rodapé
+=====================================================
+*/
+.info-reagendar {
+    margin-top: calc(4 * var(--spacing-unit));
+    padding: calc(3 * var(--spacing-unit));
+    font-size: 0.9rem;
+    color: var(--warning-color);
+    background-color: var(--warning-bg);
+    border: 1px solid #ffeeba;
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.footer-copyright {
+    text-align: center;
+    margin-top: 50px;
+    padding-bottom: 20px;
+    font-size: 0.8rem;
+    color: var(--secondary-text);
+    line-height: 1.5;
+}
+
+/*
+=====================================================
+Modal de Confirmação (Mantido para referência futura)
+=====================================================
+*/
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+}
+
+.modal-backdrop.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    padding: calc(5 * var(--spacing-unit));
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow-medium);
+    max-width: 400px;
+    width: 90%;
+    position: relative;
+    transform: scale(0.95);
+    transition: transform 0.3s ease-out;
+}
+
+.modal-backdrop.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: calc(3 * var(--spacing-unit));
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--secondary-text);
+    line-height: 1;
+    padding: 0;
+}
+
+.modal-body p {
+    font-size: 1rem;
+    margin-bottom: calc(4 * var(--spacing-unit));
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: calc(2 * var(--spacing-unit));
+}
+
+/*
+=====================================================
+Responsividade
+=====================================================
+*/
+@media (max-width: 768px) {
+    /* Navbar Mobile */
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        position: relative;
+    }
+
+    /* Mostra o botão Hamburger */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Esconde e estiliza a lista de links para aparecer verticalmente */
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: var(--white-color);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        padding: 10px 0;
+        gap: 0;
+        
+        /* Animação suave */
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out, transform 0.3s ease-out;
+    }
+    
+    /* Estilo dos links abertos */
+    .nav-links .nav-link {
+        padding: 10px 20px;
+        border-bottom: 1px solid #eee;
+        width: 100%;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    }
+
+    /* Regra que mostra o menu quando a classe 'active' é adicionada pelo JS */
+    .nav-links.active {
+        max-height: 500px;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Anima os links quando o menu abre */
+    .nav-links.active .nav-link {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Delay progressivo para cada link */
+    .nav-links.active .nav-link:nth-child(1) { transition-delay: 0.05s; }
+    .nav-links.active .nav-link:nth-child(2) { transition-delay: 0.1s; }
+    .nav-links.active .nav-link:nth-child(3) { transition-delay: 0.15s; }
+    .nav-links.active .nav-link:nth-child(4) { transition-delay: 0.2s; }
+    .nav-links.active .nav-link:nth-child(5) { transition-delay: 0.25s; }
+    
+    .container {
+        margin: 20px auto;
+        padding: 0 10px;
+    }
+
+    .card {
+        padding: calc(3 * var(--spacing-unit));
+    }
+
+    .search-card h2, .appointments-list h2 {
+        font-size: 1.3rem;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-input-group {
+        margin-bottom: var(--spacing-unit);
+    }
+
+    .btn-primary {
+        width: 100%;
+    }
+
+    .appointment-item {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: calc(2 * var(--spacing-unit));
+    }
+
+    .appointment-info {
+        margin-bottom: var(--spacing-unit);
+        width: 100%;
+    }
+
+    .btn-danger {
+        width: 100%;
+        margin-top: var(--spacing-unit);
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: calc(4 * var(--spacing-unit));
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-right {
+        gap: 15px;
+    }
+    
+    .navbar-right .nav-link {
+        font-size: 0.85em;
+    }
+    
+    .container {
+        margin: 10px auto;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+}
+
+.form-cancel-inline {
+    display: inline;
+}

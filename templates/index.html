@@ -1,0 +1,88 @@
+<!-- cspell:disable -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Senac DF Sobradinho</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<main class="hero-section">
+    <div class="hero-content">
+        <div class="service-icon">
+            <i class="fas fa-cut"></i>
+            <i class="fas fa-paint-brush"></i>
+        </div>
+        <h1>Senac DF Sobradinho</h1>
+        <p>
+            Bem-vindo ao sistema de agendamento de serviços de beleza do Senac Distrito Federal.
+            Oferecemos cortes de cabelo, maquiagem e design de sobrancelha.
+            Este é um projeto educacional desenvolvido por nossos alunos para atender a comunidade
+            e praticar habilidades profissionais.
+        </p>
+        <a href="{{ url_for('public.agendar') }}" class="btn-schedule">
+            <i class="fas fa-calendar-plus"></i> Fazer Agendamento
+        </a>
+    </div>
+</main>
+
+<section class="section how-it-works">
+    <h2>Como Funciona</h2>
+    <div class="cards-container">
+        <div class="info-card">
+            <div class="card-icon"><i class="far fa-calendar-alt"></i></div>
+            <div class="card-number">1. Agendamento</div>
+            <p>Escolha o serviço desejado, data e horário que melhor se adequa à sua rotina</p>
+        </div>
+        <div class="info-card">
+            <div class="card-icon"><i class="far fa-comment-dots"></i></div>
+            <div class="card-number">2. Feedback</div>
+            <p>Após o atendimento, deixe sua avaliação e comentários</p>
+        </div>
+    </div>
+</section>
+
+<section class="section why-senac">
+    <h2>Por Que Escolher o Senac DF?</h2>
+    <div class="cards-container three-columns">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-users-gear"></i></div>
+            <div class="feature-title">Alunos Qualificados</div>
+            <p>Nossos alunos são supervisionados por profissionais experientes</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="far fa-clock"></i></div>
+            <div class="feature-title">Horários Flexíveis</div>
+            <p>Diversos horários disponíveis para atender sua agenda</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-medal"></i></div>
+            <div class="feature-title">Qualidade Garantida</div>
+            <p>Atendimento de qualidade em instalações profissionais</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta-section">
+    <h3>Pronto para Agendar?</h3>
+    <p>Faça parte desta experiência educacional e aproveite nossos serviços de qualidade</p>
+    <a href="{{ url_for('public.agendar') }}" class="btn-schedule">
+        <i class="fas fa-calendar-plus"></i> Agendar Agora
+    </a>
+</section>
+
+<footer>
+    <p>
+        © 2025 Senac Distrito Federal - Projeto Educacional
+        <br>
+        Desenvolvido pelos alunos do curso de tecnologia para fins de aprendizagem
+    </p>
+</footer>
+
+<script {% if csp_nonce %}nonce="{{ csp_nonce }}" {% endif %}src="{{ url_for('static', filename='js/mobile-menu.js') }}"></script>

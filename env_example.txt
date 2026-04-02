@@ -1,0 +1,27 @@
+# Banco SQLite (padrao: instance/agenda.db no projeto)
+# Opcional: caminho absoluto para outro arquivo .db
+# SQLITE_PATH=C:/caminho/personalizado/agenda.db
+
+# Limite do body em bytes (formularios). Padrao: 524288 (512 KiB)
+# MAX_CONTENT_LENGTH=524288
+
+# Logging: DEBUG, INFO, WARNING, ERROR
+# LOG_LEVEL=INFO
+
+# Cabecalhos X-Frame-Options, nosniff, Referrer-Policy, etc.
+# ENABLE_SECURITY_HEADERS=True
+
+# Content-Security-Policy com nonce nos scripts (ENABLE_CSP=False para desligar)
+# ENABLE_CSP=True
+
+# Chave Secreta do Flask
+SECRET_KEY=sua_chave_secreta_aleatoria_aqui
+
+SESSION_COOKIE_SECURE=False
+SESSION_COOKIE_HTTPONLY=True
+SESSION_COOKIE_SAMESITE=Lax
+
+FORCE_HTTPS=False
+
+FLASK_ENV=development
+FLASK_DEBUG=False

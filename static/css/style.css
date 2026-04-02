@@ -1,0 +1,500 @@
+/* Variáveis CSS para cores e fontes */
+:root {
+    --primary-color: #f7941e; /* Laranja/Amarelo Senac */
+    --secondary-color: #003e7c; /* Azul Escuro */
+    --background-color: #f5f5f5; /* Cinza claro do fundo */
+    --text-color: #333;
+    --light-text-color: #777;
+    --white-color: #fff;
+    --font-family: 'Poppins', sans-serif; /* Fonte aproximada */
+}
+
+/* Estilos Globais e Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ocupa toda a altura da tela */
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+}
+
+/* ------------------ Navbar (Cabeçalho) ------------------ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: var(--white-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border-bottom: 3px solid var(--primary-color); /* Linha laranja sutil */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.logo i {
+    color: var(--primary-color);
+    margin-right: 8px;
+    font-size: 1.5em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px; /* Mais compacto para telas maiores (reduzido de 10px para 8px) */
+}
+
+.nav-link {
+    color: var(--secondary-color);
+    font-weight: 600;
+    padding: 5px 8px; 
+    transition: color 0.3s;
+    font-size: 0.95em;
+    
+    /* Importante para alinhamento: */
+    display: flex; 
+    align-items: center; 
+    /* NEW: Garante que o ícone e o texto se movam juntos */
+    white-space: nowrap; 
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link i {
+    /* Define o tamanho exato do ícone (o mesmo que o font-size do texto, para alinhamento) */
+    font-size: 0.95em; 
+    /* Garante que o ícone não estique o texto ao redor */
+    min-width: 1.1em;    
+    text-align: center;
+    margin-right: 5px; 
+}
+
+/* Ícone de Ajuda (o último) */
+.nav-links a:last-child {
+    font-size: 1.2em;
+}
+
+
+/* ------------------ Hero Section (Banner Azul) ------------------ */
+.hero-section {
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+    padding: 80px 50px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.service-icon {
+    font-size: 4em;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    position: relative;
+    width: fit-content;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px; /* Espaço entre os ícones */
+}
+
+.service-icon i {
+    /* Ajuste fino para os ícones se parecerem com o do vídeo */
+    line-height: 1;
+}
+
+.hero-content h1 {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.btn-schedule {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+}
+
+.btn-schedule:hover {
+    background-color: #e5871b; /* Tom mais escuro de laranja */
+}
+
+.btn-schedule i {
+    margin-right: 8px;
+}
+
+/* ------------------ Seções de Conteúdo ------------------ */
+.section {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: var(--white-color);
+    margin-top: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.section h2 {
+    font-size: 2em;
+    margin-bottom: 40px;
+    color: var(--secondary-color);
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Estilo dos Cards em "Como Funciona" */
+.info-card {
+    flex-basis: 45%;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: var(--white-color);
+    transition: box-shadow 0.3s;
+}
+
+.info-card:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon {
+    font-size: 2.5em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.card-number {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+.info-card p {
+    color: var(--light-text-color);
+    font-size: 0.95em;
+}
+
+/* Estilo dos Cards em "Por Que Escolher o Senac DF?" */
+.cards-container.three-columns {
+    gap: 20px;
+}
+
+.feature-card {
+    flex-basis: calc(33.333% - 20px);
+    padding: 30px 15px;
+    /* Borda sutil nos cards para replicar o estilo */
+    border: 1px solid #eee; 
+    border-radius: 8px;
+    background-color: var(--white-color);
+}
+
+.feature-icon {
+    font-size: 2.5em;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    /* Fundo circular branco para ícones (se necessário) */
+    /* background-color: var(--white-color); 
+    border-radius: 50%; */
+}
+
+.feature-title {
+    font-size: 1.1em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+}
+
+.feature-card p {
+    color: var(--light-text-color);
+    font-size: 0.9em;
+}
+
+
+/* ------------------ CTA Section (Pronto para Agendar?) ------------------ */
+.cta-section {
+    padding: 50px 20px 80px;
+    text-align: center;
+    background-color: orange;
+    margin-top: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.cta-section h3 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+}
+
+.cta-section p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: var(--ligh-color);
+}
+
+.btn-schedule-bottom {
+    display: inline-block;
+    background-color: white;
+    color: orange;
+    padding: 15px 40px;
+    border-radius: 5px;
+    font-weight: 700;
+    font-size: 1.2em;
+    transition: background-color 0.3s;
+}
+
+.btn-schedule-bottom:hover {
+    background-color: #003e7c;
+}
+
+.btn-schedule-bottom i {
+    margin-right: 8px;
+}
+
+/* ------------------ Rodapé (Footer) ------------------ */
+footer {
+    padding: 20px 50px;
+    background-color: #333;
+    color: #bbb;
+    text-align: center;
+    font-size: 0.85em;
+    margin-top: auto; /* Garante que ocupe o final da tela */
+}
+
+/* ------------------ Responsividade (Layout para telas menores) ------------------ */
+@media (max-width: 900px) {
+    .cards-container.three-columns {
+        flex-wrap: wrap;
+    }
+
+    .feature-card {
+        flex-basis: calc(50% - 20px); /* 2 colunas em telas médias */
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 10px 20px;
+    }
+
+    .nav-links {
+        margin-top: 10px;
+        gap: 10px;
+    }
+
+    .nav-link {
+        font-size: 0.85em;
+    }
+
+    .hero-section {
+        padding: 50px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 2em;
+    }
+
+    .cards-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .info-card, .feature-card {
+        flex-basis: 100%;
+        margin-bottom: 0;
+    }
+
+    .section {
+        padding: 30px 15px;
+    }
+
+    .feature-card {
+        padding: 20px;
+    }
+    
+    .cards-container.three-columns {
+        flex-direction: column;
+    }
+
+    .cta-section {
+        padding: 40px 15px 60px;
+    }
+}
+/* ---------------------------------------------------- */
+/* --- AJUSTES FINAIS PARA UNIFORMIDADE E MOBILE (MENU) --- */
+/* ---------------------------------------------------- */
+
+/* 1. Botão Hamburger (escondido no Desktop) */
+.menu-toggle {
+    display: none; /* Esconde o botão em telas grandes */
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+/* 2. Uniformidade e Alinhamento dos Links (Solução para o "Admin") */
+.nav-link {
+    /* Mantém as propriedades de texto/cor */
+    /* Garante que o ícone e o texto estejam centralizados verticalmente */
+    display: flex; 
+    align-items: center; 
+    white-space: nowrap; /* Impede que o link quebre em duas linhas */
+    padding: 5px 8px; /* Padding ajustado para ser mais compacto */
+}
+
+/* 3. Tamanho Fixo para Ícones (Resolver diferença visual) */
+.nav-link i {
+    font-size: 0.95em; 
+    width: 1.1em;    /* Largura fixa para que todos os ícones ocupem o mesmo espaço horizontal */
+    text-align: center;
+    margin-right: 5px;
+}
+
+/* 4. Espaçamento entre links (mantido compacto) */
+.nav-links {
+    gap: 8px; 
+}
+
+
+/* ------------------ RESPONSIVIDADE (Menu Mobile) ------------------ */
+@media (max-width: 768px) {
+    /* Ajuste do Navbar em Mobile */
+    .navbar {
+        flex-direction: row; /* Alinha logo e toggle */
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        position: relative; /* Importante para o posicionamento absoluto do menu */
+    }
+
+    /* Mostra o botão Hamburger */
+    .menu-toggle {
+        display: block; 
+    }
+
+    /* Esconde e estiliza a lista de links para aparecer verticalmente */
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        position: absolute; /* Posiciona o menu abaixo da barra */
+        top: 60px; 
+        left: 0;
+        background-color: var(--white-color);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        padding: 10px 0;
+        gap: 0; /* Remove o gap em visualização vertical */
+        
+        /* Animação suave */
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out, padding 0.3s ease-out;
+        transform: translateY(-10px);
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out, transform 0.3s ease-out;
+    }
+    
+    /* Estilo dos links abertos */
+    .nav-links .nav-link {
+        padding: 10px 20px;
+        border-bottom: 1px solid #eee;
+        width: 100%;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    }
+
+    /* Regra que mostra o menu quando a classe 'active' é adicionada pelo JS */
+    .nav-links.active {
+        max-height: 500px;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Anima os links quando o menu abre */
+    .nav-links.active .nav-link {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Delay progressivo para cada link */
+    .nav-links.active .nav-link:nth-child(1) { transition-delay: 0.05s; }
+    .nav-links.active .nav-link:nth-child(2) { transition-delay: 0.1s; }
+    .nav-links.active .nav-link:nth-child(3) { transition-delay: 0.15s; }
+    .nav-links.active .nav-link:nth-child(4) { transition-delay: 0.2s; }
+    .nav-links.active .nav-link:nth-child(5) { transition-delay: 0.25s; }
+
+    /* Ajustes do logo em mobile */
+    .logo {
+        font-size: 1.1em;
+    }
+
+    .logo span {
+        display: inline-block;
+    }
+
+    /* Altera o layout das colunas no mobile para quebrar em 100% */
+    .cards-container.three-columns {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .feature-card {
+        flex-basis: 100%; 
+    }
+
+    /* Ajustes de padding e espaçamento */
+    .hero-section {
+        padding: 40px 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8em;
+    }
+
+    .section {
+        padding: 30px 15px;
+    }
+}

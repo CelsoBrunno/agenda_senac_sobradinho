@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Feedback - Agenda Senac</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/feedback.css') }}">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    {% include 'header.html' %}
+
+    <main> 
+        <header class="page-header"> 
+            <div class="header-content">
+                <h1>Deixe Seu Feedback</h1>
+                <p class="header-subtitle">Sua opinião é muito importante para o aprendizado de nossos alunos.</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>Avalie Seu Atendimento</h2>
+                <p class="subtitle">Conte-nos sobre sua experiência no Senac DF</p>
+
+                <!-- ✅ MENSAGENS FLASH -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for category, message in messages %}
+                                <div class="flash-message {{ category }}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <form id="feedbackForm" method="POST" action="{{ url_for('public.salvar_feedback') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <div class="form-group">
+                        <label for="fullName">Nome Completo *</label>
+                        <input type="text" id="fullName" name="nome" placeholder="Digite seu nome completo" class="text-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Avaliação do Atendimento *</label>
+                        <div class="rating-group" id="ratingService">
+                            <i class="far fa-star star" data-rating="1"></i>
+                            <i class="far fa-star star" data-rating="2"></i>
+                            <i class="far fa-star star" data-rating="3"></i>
+                            <i class="far fa-star star" data-rating="4"></i>
+                            <i class="far fa-star star" data-rating="5"></i>
+                        </div>
+                        <input type="hidden" id="serviceRating" name="nota" value="0" required>
+                        <p class="rating-label-text">Clique nas estrelas para avaliar (1 a 5 estrelas)</p>
+                        <small class="rating-error" id="ratingError">Por favor, avalie o serviço com 1 a 5 estrelas</small>
+                    </div>
+
+                    <div class="form-group observations">
+                        <label for="comments">Seu Comentário *</label>
+                        <textarea id="comments" name="comentario" rows="6" placeholder="Conte-nos sobre sua experiência!" required></textarea>
+                        <p class="rating-label-text">Seu feedback ajuda nossos alunos a evoluírem profissionalmente.</p>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        <i class="fas fa-paper-plane"></i> Enviar Feedback
+                    </button>
+                    
+                    <div class="privacy-notice">
+                        Agradecemos sua colaboração! Seu feedback é fundamental para o desenvolvimento profissional de nossos alunos e para a melhoria contínua de nossos serviços.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Senac Distrito Federal - Projeto Educacional<br>Desenvolvido pelos alunos do curso de tecnologia para fins de aprendizagem</p>
+    </footer>
+
+    <script {% if csp_nonce %}nonce="{{ csp_nonce }}" {% endif %}src="{{ url_for('static', filename='js/mobile-menu.js') }}"></script>
+    <script {% if csp_nonce %}nonce="{{ csp_nonce }}" {% endif %}src="{{ url_for('static', filename='js/rating.js') }}"></script>
+    <script {% if csp_nonce %}nonce="{{ csp_nonce }}" {% endif %}src="{{ url_for('static', filename='js/feedback-form.js') }}"></script>
+</body>
+</html>

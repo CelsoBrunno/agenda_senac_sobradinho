@@ -1,0 +1,55 @@
+/* Páginas de erro (404, 413, 500) */
+.error-page-body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f6f9;
+    color: #333;
+}
+
+.error-box {
+    text-align: center;
+    padding: 2rem;
+    max-width: 420px;
+}
+
+.error-page-body h1 {
+    margin: 0;
+}
+
+.error-page-body p {
+    margin: 1rem 0;
+    line-height: 1.5;
+}
+
+.error-page-body a {
+    color: #004687;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.error-page-body a:hover {
+    text-decoration: underline;
+}
+
+.error-page-404 h1 {
+    font-size: 4rem;
+    color: #004687;
+}
+
+.error-page-404 p {
+    margin: 1rem 0;
+}
+
+.error-page-500 h1 {
+    font-size: 2rem;
+    color: #c0392b;
+}
+
+.error-page-413 h1 {
+    font-size: 1.5rem;
+    color: #004687;
+}

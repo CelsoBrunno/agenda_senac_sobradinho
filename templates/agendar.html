@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Senac - Agendar Serviço</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/agendar.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <header class="page-header">
+        <div class="header-content">
+            <i class="far fa-calendar-alt header-icon"></i>
+            <h1>Agendar Serviço</h1>
+            <p class="header-subtitle">Escolha o serviço, data e horário para seu atendimento</p>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="card">
+            <h2>Detalhes do Agendamento</h2>
+            <p class="subtitle">Preencha as informações abaixo para confirmar seu horário</p>
+
+            <form id="appointmentForm" method="POST" action="{{ url_for('public.confirmacao') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                
+                <!-- NOME -->
+                <div class="form-group">
+                    <label for="fullName">Nome Completo</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Digite seu nome completo" autocomplete="off" class="text-input" required>
+                </div>
+
+                <!-- TELEFONE -->
+                <div class="form-group">
+                    <label for="phone">Telefone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="(99) 99999-9999" autocomplete="off" class="text-input" pattern="\(\d{2}\)\s?\d{4,5}-\d{4}" maxlength="15" required>
+                </div>
+
+                <div class="date-time-type-container">
+                    <!-- CALENDÁRIO (Lado Esquerdo) -->
+                    <div class="form-group date-group">
+                        <label>Data do Atendimento</label>
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <button type="button" class="nav-btn" id="prevMonth">&lt;</button>
+                                <span class="month-year" id="monthYear"></span>
+                                <button type="button" class="nav-btn" id="nextMonth">&gt;</button>
+                            </div>
+                            <div class="calendar-grid" id="calendarGrid"></div>
+                        </div>
+                    </div>
+
+                    <!-- COLUNA DA DIREITA (Serviço + Horário) -->
+                    <div class="right-column-inputs">
+                        
+                        <!-- SERVIÇO (Movido para cá) -->
+                        <div class="form-group">
+                            <label for="desiredService">Serviço Desejado</label>
+                            <div class="custom-select" id="serviceSelect">
+                                <select id="desiredService" name="desiredService" required>
+                                    <option value="" disabled selected>Selecione o serviço</option>
+                                    {% if servicos %}
+                                        {% for s in servicos %}
+                                            <option value="{{ s.id }}">{{ s.nome }}</option>
+                                        {% endfor %}
+                                    {% else %}
+                                        <option value="corteDeCabelo">Corte de Cabelo</option>
+                                        <option value="maquiagem">Maquiagem</option>
+                                        <option value="sobrancelha">Sobrancelha</option>
+                                    {% endif %}
+                                </select>
+                                <div class="select-selected">Selecione o serviço</div>
+                                <div class="select-items select-hide"></div>
+                            </div>
+                        </div>
+
+                        <!-- HORÁRIO -->
+                        <div class="form-group hour-group">
+                            <label for="hour">Horário</label>
+                            <div class="custom-select" id="hourSelect">
+                                <select id="hour" name="hour" required>
+                                    <option value="" disabled selected>Selecione um horário</option>
+                                    <option value="08:00">08:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="19:00">19:00</option>
+                                </select>
+                                <div class="select-selected">Selecione um horário</div>
+                                <div class="select-items select-hide"></div>
+                            </div>
+                        </div>
+
+                    </div> <!-- Fim da coluna da direita -->
+                </div>
+
+                <!-- ADICIONE ISSO APÓS O HOUR-GROUP -->
+                <div id="vagasContainer" class="vagas-container is-hidden">
+                    <div class="vagas-info-card">
+                        <div class="vagas-header">
+                            <i class="fas fa-users"></i>
+                            <span>Vagas Disponíveis</span>
+                        </div>
+                        <div class="vagas-content">
+                            <div class="vaga-item">
+                                <span class="vaga-label">Data selecionada:</span>
+                                <span class="vaga-value" id="dataSelecionada">-</span>
+                            </div>
+                            <div class="vaga-item">
+                                <span class="vaga-label">Vagas totais:</span>
+                                <span class="vaga-value" id="vagasTotais">-</span>
+                            </div>
+                            <div class="vaga-item">
+                                <span class="vaga-label">Vagas ocupadas:</span>
+                                <span class="vaga-value" id="vagasOcupadas">-</span>
+                            </div>
+                            <div class="vaga-item destaque">
+                                <span class="vaga-label">Vagas disponíveis:</span>
+                                <span class="vaga-value" id="vagasDisponiveis">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OBSERVAÇÕES -->
+                <div class="form-group observations">
+                    <label for="observations">Observações (Opcional)</label>
+                    <textarea id="observations" name="observations" rows="4" placeholder="Alguma preferência ou observação especial?"></textarea>
+                    <p class="example-text">Exemplo: preferência de aluno, estilo específico, etc.</p>
+                </div>
+
+                <!-- DATA ISO OCULTA -->
+                <input type="hidden" id="dataISO" name="dataISO" value="">
+
+                <button type="submit" class="confirm-button"> Agendar</button>
+
+                <div class="important-notice">
+                    Importante: Em caso de impossibilidade de comparecer, entre em contato com antecedência para remarcar seu horário.
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-text">
+            © 2025 Senac Distrito Federal - Projeto Educacional
+        </div>
+        <div class="footer-text">
+            Desenvolvido pelos alunos do Curso de Tecnologia para fins de aprendizagem
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script {% if csp_nonce %}nonce="{{ csp_nonce }}" {% endif %}src="{{ url_for('static', filename='js/mobile-menu.js') }}"></script>
+    <script {% if csp_nonce %}nonce="{{ csp_nonce }}" {% endif %}src="{{ url_for('static', filename='js/agendar.js') }}?v=20260402"></script>
+</body>
+</html>

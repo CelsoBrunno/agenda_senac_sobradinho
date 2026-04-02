@@ -1,0 +1,720 @@
+/* Variáveis de Cores e Estilos ajustadas */
+:root {
+    /* Cor primária (Azul) para elementos de ação e logo */
+    --primary-blue: #007BFF;
+    --dark-blue: #0056b3; 
+    --senac-red: #D52B1E; 
+    --background-color: #F5F5F5;
+    --card-background: #FFFFFF;
+    --secondary-text: #666666; 
+    --border-color: #CCCCCC; 
+    --focus-color: var(--primary-blue); 
+    --hover-bg: #EAEAEA; 
+    --notice-bg: #FFEBEB; 
+
+    --primary-color: #f7941e; /* Laranja/Amarelo Senac */
+    --secondary-color: #003e7c; /* Azul Escuro */
+    --text-color: #333;
+    --light-text-color: #777;
+    --white-color: #fff;
+    --font-family: 'Poppins', sans-serif; /* Fonte aproximada */
+}
+
+/* Reset Básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* ALTERAÇÃO: Aplica a fonte Poppins globalmente */
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--primary-text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tipografia e Campos */
+h1 { font-size: 2rem; font-weight: 600; } /* Ajuste de peso para Poppins */
+h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 10px; } /* Ajuste de peso para Poppins */
+label { display: block; margin-bottom: 8px; font-weight: 500; }
+
+.text-input, 
+.custom-select .select-selected, 
+.observations textarea {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--card-background);
+    color: var(--primary-text);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.text-input:focus, 
+.observations textarea:focus {
+    border-color: var(--focus-color);
+    box-shadow: 0 0 0 1px var(--focus-color);
+    outline: none;
+}
+
+/* 1. Cabeçalho da Página */
+.page-header {
+    background-color: var(--card-background);
+    padding: 30px 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+/* Ícone do Calendário AZUL */
+.header-icon {
+    font-size: 2.5rem;
+    color: var(--primary-blue); 
+    margin-bottom: 10px;
+}
+
+.header-subtitle {
+    color: var(--secondary-text);
+}
+
+/* 2. Conteúdo Principal e Cartão (Card) */
+.main-content {
+    flex-grow: 1;
+    padding: 30px 20px 60px;
+    display: flex;
+    justify-content: center;
+}
+
+.card {
+    background-color: var(--card-background);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    padding: 30px;
+    width: 100%;
+    max-width: 900px;
+}
+
+.subtitle {
+    color: var(--secondary-text);
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+/* Layout para Data e Horário (Grid de 2 colunas) */
+.date-time-type-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 30px;
+    margin-bottom: 25px; 
+}
+
+.date-group {
+    grid-column: 1 / 2;
+}
+
+.hour-group {
+    grid-column: 2 / 3;
+}
+
+/* 3. Dropdowns Customizados */
+.custom-select {
+    position: relative;
+    user-select: none;
+}
+.custom-select select {
+    display: none; 
+}
+.custom-select .select-selected,
+.custom-select .select-selected.filled {
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.custom-select .select-selected:hover,
+.custom-select:hover .select-selected {
+    background-color: var(--color-senac-laranja); /* laranja */
+    color: #ffffff;
+}
+
+/* Itens do dropdown ao passar o mouse */
+.select-items div:hover,
+.select-items .same-as-selected {
+    background-color: var(--color-senac-laranja);
+    color: #fff;
+}
+
+.select-selected {
+    cursor: pointer;
+    background-color: var(--card-background);
+    color: var(--secondary-text); 
+}
+.select-selected.filled {
+    color: var(--primary-text); 
+}
+.select-items {
+    position: absolute;
+    background-color: var(--card-background);
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    border: 1px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.select-items div {
+    padding: 10px 15px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+.select-items div:hover, .same-as-selected {
+    background-color: var(--hover-bg);
+}
+.select-hide {
+    display: none;
+}
+
+/* 4. Calendário */
+.calendar-container {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 15px;
+    background-color: var(--card-background);
+}
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.calendar-header .month-year {
+    font-weight: 500;
+    text-transform: capitalize;
+    font-size: 1.1rem;
+}
+.calendar-header .nav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--primary-blue); /* AGORA É AZUL */
+    padding: 5px;
+}
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 5px;
+}
+.day-label {
+    font-weight: 500;
+    color: var(--secondary-text);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+/* Destacar o dia atual (não selecionado) */
+.calendar-day.today {
+    color: var(--color-senac-laranja);
+    font-weight: 700;
+    background: transparent;
+    box-shadow: 0 0 0 3px rgba(243,112,33,0.12); /* anel suave laranja */
+}
+
+/* Se o dia de hoje também estiver selecionado, mantém o estilo selecionado */
+.calendar-day.today.selected-date {
+    background-color: var(--color-senac-laranja);
+    color: #fff;
+    box-shadow: none;
+}
+.calendar-day {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+.empty-day {
+    color: var(--border-color);
+    cursor: default;
+}
+
+/* Dia selecionado LARANJA */
+.calendar-day.selected-date {
+    background-color: var(--primary-color); 
+    color: white;
+    font-weight: 500;
+    border: 1px solid var(--primary-color);
+}
+
+.calendar-day.available-date:hover {
+    background-color: var(--hover-bg);
+}
+
+.sunday-note {
+  color: black; /* azul padrão do seu tema */
+  font-size: 0.85rem;
+  margin-top: 15px;
+  text-align: center;
+}
+
+/* 5. Observações */
+.form-group.observations {
+    grid-column: 1 / 3; /* Ocupa as duas colunas */
+    margin-bottom: 30px;
+}
+.example-text {
+    font-size: 0.85rem;
+    color: var(--secondary-text);
+    margin-top: 5px;
+}
+
+/* 6. Botão de Confirmação */
+.confirm-button {
+    background-color: var(--primary-blue); 
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-weight: 600; /* Ajuste de peso para Poppins */
+    border-radius: 4px;
+    cursor: pointer;
+    width: 250px; 
+    
+    /* Centralização */
+    display: block;
+    margin: 25px auto 0 auto; 
+    
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.confirm-button:hover {
+    background-color: var(--dark-blue); 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 7. Aviso Importante */
+.important-notice {
+    background-color: #F0F0F0;         /* cinza claro */
+    color: #111;                       /* texto preto */
+    border-left: 5px solid #66B2FF;    /* azul claro */
+    padding: 15px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin-top: 30px;
+}
+/* 8. Rodapé */
+.footer {
+    background-color: var(--background-color);
+    border-top: 1px solid #EEEEEE;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--secondary-text);
+}
+.footer-text {
+    margin-bottom: 5px;
+}
+
+/* Botão Hambúrguer (escondido no Desktop) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    color: var(--secondary-color);
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+    transform: scale(1.1);
+}
+
+.menu-toggle i {
+    transition: transform 0.3s ease;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    /* Navbar Mobile */
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        position: relative;
+    }
+
+    /* Mostra o botão Hamburger */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Esconde e estiliza a lista de links para aparecer verticalmente */
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        background-color: var(--white-color);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        padding: 10px 0;
+        gap: 0;
+        
+        /* Animação suave */
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transform: translateY(-10px);
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out, transform 0.3s ease-out;
+    }
+    
+    /* Estilo dos links abertos */
+    .nav-links .nav-link {
+        padding: 10px 20px;
+        border-bottom: 1px solid #eee;
+        width: 100%;
+        opacity: 0;
+        transform: translateX(-10px);
+        transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    }
+
+    /* Regra que mostra o menu quando a classe 'active' é adicionada pelo JS */
+    .nav-links.active {
+        max-height: 500px;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Anima os links quando o menu abre */
+    .nav-links.active .nav-link {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Delay progressivo para cada link */
+    .nav-links.active .nav-link:nth-child(1) { transition-delay: 0.05s; }
+    .nav-links.active .nav-link:nth-child(2) { transition-delay: 0.1s; }
+    .nav-links.active .nav-link:nth-child(3) { transition-delay: 0.15s; }
+    .nav-links.active .nav-link:nth-child(4) { transition-delay: 0.2s; }
+    .nav-links.active .nav-link:nth-child(5) { transition-delay: 0.25s; }
+
+    /* Ajustes de conteúdo */
+    .card {
+        padding: 20px;
+    }
+    .date-time-type-container {
+        grid-template-columns: 1fr; /* Coluna única em telas menores */
+        gap: 20px;
+    }
+
+    .date-group, .hour-group, .form-group.observations {
+        grid-column: 1 / 2;
+        max-width: none;
+        margin-bottom: 20px;
+    }
+    .form-group.observations {
+        margin-bottom: 25px; 
+    }
+    
+    .confirm-button {
+        width: 100%; 
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .page-header {
+        padding: 20px 15px;
+    }
+
+    .main-content {
+        padding: 20px 15px 40px;
+    }
+}
+textarea,
+textarea#observations {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+}
+
+
+
+
+
+/* ===== NAVBAR IDÊNTICA AO INDEX.HTML ===== */
+/* Estilos Globais e Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Ocupa toda a altura da tela */
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+}
+/* ------------------ Navbar (Cabeçalho) ------------------ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background-color: var(--white-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border-bottom: 3px solid var(--primary-color); /* Linha laranja sutil */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    font-size: 1.2em;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.logo i {
+    color: var(--primary-color);
+    margin-right: 8px;
+    font-size: 1.5em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px; /* Mais compacto para telas maiores (reduzido de 10px para 8px) */
+}
+
+.nav-link {
+    color: var(--secondary-color);
+    font-weight: 600;
+    padding: 5px 8px; 
+    transition: color 0.3s;
+    font-size: 0.95em;
+    
+    /* Importante para alinhamento: */
+    display: flex; 
+    align-items: center; 
+    /* NEW: Garante que o ícone e o texto se movam juntos */
+    white-space: nowrap; 
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link i {
+    /* Define o tamanho exato do ícone (o mesmo que o font-size do texto, para alinhamento) */
+    font-size: 0.95em; 
+    /* Garante que o ícone não estique o texto ao redor */
+    min-width: 1.1em;    
+    text-align: center;
+    margin-right: 5px; 
+}
+
+/* Ícone de Ajuda (o último) */
+.nav-links a:last-child {
+    font-size: 1.2em;
+}
+
+/* ===== CORREÇÃO DO HEADER PARA NÃO SOBREPOR A NAVBAR ===== */
+.page-header {
+    margin-top: 0;
+    padding-top: 40px;
+}
+
+/* Adicione ao agendar.css */
+
+/* Informação do período de datas */
+.date-range-info {
+    margin-top: 10px;
+    padding: 8px;
+    background-color: #e8f4fd;
+    border: 1px solid #b6d7e8;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    color: #2c5e8e;
+    text-align: center;
+}
+
+.date-range-info i {
+    margin-right: 5px;
+    color: var(--primary-blue);
+}
+
+/* Melhorar visual dos dias bloqueados */
+.calendar-day.disabled-day {
+    position: relative;
+}
+
+.calendar-day.disabled-day:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    z-index: 1000;
+}
+.calendar-day.disabled-day {
+    position: relative;
+    background: #f5f5f5 !important;
+    color: #999 !important;
+}
+
+.calendar-day.available-date {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Estilos para o container de vagas */
+/* Estilos para o container de vagas */
+.vagas-container {
+    margin-top: 20px;
+    grid-column: 1 / 3;
+}
+
+.vagas-info-card {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.vagas-container.sem-vagas .vagas-info-card {
+    border-left: 4px solid #dc3545;
+    background: #fff5f5;
+}
+
+.vagas-header {
+    background: linear-gradient(135deg, #007BFF, #0056b3);
+    color: white;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+}
+
+.vagas-container.sem-vagas .vagas-header {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.vagas-header i {
+    margin-right: 8px;
+    font-size: 1.1rem;
+}
+
+.vagas-content {
+    padding: 15px;
+}
+
+.vaga-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.vaga-item:last-child {
+    border-bottom: none;
+}
+
+.vaga-item.destaque {
+    background-color: #f8f9fa;
+    margin: 10px -15px -15px -15px;
+    padding: 12px 15px;
+    border-top: 2px solid #007BFF;
+    font-weight: 600;
+}
+
+.vagas-container.sem-vagas .vaga-item.destaque {
+    border-top: 2px solid #dc3545;
+    background: #ffe6e6;
+}
+
+.vaga-label {
+    color: #555;
+    font-weight: 500;
+}
+
+.vaga-value {
+    color: #333;
+    font-weight: 600;
+}
+
+.vaga-item.destaque .vaga-value {
+    font-size: 1.1rem;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .vagas-container {
+        grid-column: 1 / 2;
+    }
+    
+    .vagas-content {
+        padding: 12px;
+    }
+    
+    .vaga-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    
+    .vaga-item.destaque {
+        flex-direction: row;
+        align-items: center;
+    }
+}
+
+.right-column-inputs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.vagas-container.is-hidden {
+    display: none;
+}
+
+

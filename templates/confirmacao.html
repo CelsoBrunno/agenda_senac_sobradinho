@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Confirmação de Agendamento - Senac</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/confirmacao.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-icon"><i class="far fa-calendar-check"></i></div>
+            <h1 class="header-title">Confirmação de Agendamento</h1>
+            <p class="header-subtitle">Verifique os dados antes de confirmar seu atendimento.</p>
+        </header>
+
+        <main class="card">
+            <h2 class="card-title">Resumo do Agendamento</h2>
+            <p class="card-subtitle">Confira os detalhes antes de confirmar</p>
+
+            <div class="details-section">
+                <div class="detail-item detail-item-full-row">
+                    <div class="detail-icon"><i class="fas fa-scissors"></i></div>
+                    <div class="detail-content">
+                        <label>Serviço</label>
+                        <p id="detail-servico" class="detail-value">
+                            {% if agendamento.servico_nome %}
+                                {{ agendamento.servico_nome }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="detail-item detail-item-full-row">
+                    <div class="detail-icon"><i class="fas fa-user"></i></div>
+                    <div class="detail-content">
+                        <label>Cliente</label>
+                        <p id="detail-cliente" class="detail-value">
+                            {% if agendamento.full_name %}
+                                {{ agendamento.full_name }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="detail-item detail-item-full-row">
+                    <div class="detail-icon"><i class="fas fa-phone"></i></div>
+                    <div class="detail-content">
+                        <label>Telefone</label>
+                        <p id="detail-telefone" class="detail-value">
+                            {% if agendamento.phone %}
+                                {{ agendamento.phone }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="detail-item detail-item-half-row">
+                    <div class="detail-icon"><i class="far fa-calendar-alt"></i></div>
+                    <div class="detail-content">
+                        <label>Data</label>
+                        <p id="detail-data" class="detail-value">
+                            {% if agendamento.data_iso %}
+                                {{ agendamento.data_iso.split('-')[2] }}/{{ agendamento.data_iso.split('-')[1] }}/{{ agendamento.data_iso.split('-')[0] }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="detail-item detail-item-half-row">
+                    <div class="detail-icon"><i class="far fa-clock"></i></div>
+                    <div class="detail-content">
+                        <label>Horário</label>
+                        <p id="detail-horario" class="detail-value">
+                            {% if agendamento.hour and agendamento.turno %}
+                                {{ agendamento.hour }} ({{ agendamento.turno }})
+                            {% elif agendamento.hour %}
+                                {{ agendamento.hour }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ✅ SEÇÃO DE OBSERVAÇÕES CORRIGIDA -->
+                {% if agendamento.observations and agendamento.observations.strip() %}
+                <div class="detail-item detail-item-full-row">
+                    <div class="detail-icon"><i class="fas fa-note-sticky"></i></div>
+                    <div class="detail-content">
+                        <label>Observações</label>
+                        <p class="detail-value">{{ agendamento.observations }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="buttons-container">
+                <!-- Form que envia para /salvar_agendamento -->
+                <form class="form-inline" method="POST" action="{{ url_for('public.salvar_agendamento') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <button id="btn-confirmar" type="submit" class="btn btn-primary">
+                        <i class="fas fa-check"></i> Confirmar Agendamento
+                    </button>
+                </form>
+
+                <a id="btn-cancelar" class="btn btn-secondary" href="{{ url_for('public.agendar') }}">
+                    <i class="fas fa-times"></i> Cancelar e Voltar
+                </a>
+            </div>
+        </main>
+
+        <div class="info-message">
+            <strong>Importante:</strong> Em caso de impossibilidade de comparecer, entre em contato com antecedência para remarcar seu horário.
+        </div>
+
+        <footer class="footer">
+            <div class="footer-text">
+                © 2025 Senac Distrito Federal - Projeto Educacional
+            </div>
+            <div class="footer-text">
+                Desenvolvido pelos alunos do Curso de Tecnologia para fins de aprendizagem
+            </div>
+        </footer>
+    </div>
+
+    <script {% if csp_nonce %}nonce="{{ csp_nonce }}" {% endif %}src="{{ url_for('static', filename='js/confirmacao.js') }}"></script>
+</body>
+</html>

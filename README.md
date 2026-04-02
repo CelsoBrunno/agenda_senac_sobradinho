@@ -1,4 +1,4 @@
-# Agenda Senac
+# Agenda Senac · agenda_senac_sobradinho
 
 Sistema web de **agendamento** para serviços educacionais (voluntários, turmas por turno, feedback). Interface pública para marcar e consultar agendamentos; **painel administrativo** para serviços, turmas, voluntários e relatórios.
 
